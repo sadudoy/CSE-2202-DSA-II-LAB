@@ -1,5 +1,3 @@
-# dijkstra
-
 import heapq
 
 def dijkstra(adj, source):
@@ -14,22 +12,23 @@ def dijkstra(adj, source):
         if d > dist[u]:
             continue
 
-        for v, w in adj[u]:
-            new_dist = d + w
+        for x in adj[u]:
+            v = x[0]
+            weight = x[1]
 
-            if new_dist < dist[v]:
-                dist[v] = new_dist
-                heapq.heappush(pq, (new_dist, v))
+            if d + weight < dist[v]:
+                dist[v] = d + weight
+                heapq.heappush(pq, (dist[v], v))
 
     return dist
 
 adj = [
-    [(1, 4), (2, 1)],
-    [(3, 1)],
-    [(1, 2), (3, 5)],
-    []
+    [(1, 4), (2, 8)],
+    [(0, 4)],[(4, 6)],[(2, 3)],
+    [(0, 8)],[(3, 2)],[(1, 3)],
+    [(2, 2), (4, 10)],
+    [(1, 6)],[(3, 10)]
 ]
 
 source = 0
 print(dijkstra(adj, source))
-
