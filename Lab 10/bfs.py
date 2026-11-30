@@ -3,16 +3,16 @@ from collections import deque
 
 def bfs(n, edges):
     adj = defaultdict(list)
-
     for u, v in edges:
         adj[u].append(v)
         adj[v].append(u)
 
     q = deque()
     start = 1
-
     q.append(start)
-    visited = [False for _ in range(n+1)]
+    visited = [False for _ in range(n + 1)]
+    visited[start] = True
+
     while q:
         s = q.popleft()
         print(s, end=" ")
@@ -23,6 +23,5 @@ def bfs(n, edges):
             q.append(u)
 
 n = 5
-edges = [(1,2), (1,4), (2,3), (2, 5), (3,5), (4,5)]
-
-bfs(n, edges)
+edges = [(1, 2), (1, 4), (2, 3), (2, 5), (3, 5), (4, 5)]
+bfs(n, edges)   # 1 2 4 3 5
