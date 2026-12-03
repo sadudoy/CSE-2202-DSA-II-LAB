@@ -7,8 +7,7 @@ def zero_one_knapsack(p, w, capacity):
             if j < w[i - 1]:
                 dp[i][j] = dp[i - 1][j]
             else:
-                dp[i][j] = max(dp[i - 1][j],
-                               dp[i - 1][j - w[i - 1]] + p[i - 1])
+                dp[i][j] = max(dp[i - 1][j], dp[i - 1][j - w[i - 1]] + p[i - 1])
 
     return dp[n][capacity]
 

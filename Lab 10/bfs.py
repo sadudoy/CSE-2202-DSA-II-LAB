@@ -22,6 +22,18 @@ def bfs(n, edges):
             visited[u] = True
             q.append(u)
 
+
+
+
+# edges = []
+# m = int(input("enter total edges: "))
+# n = int(input("enter total nodes: "))
+
+# for x in range (m) :
+#     u = int(input())
+#     v = int(input())
+#     edges.append((u, v))
+
 n = 5
 edges = [(1, 2), (1, 4), (2, 3), (2, 5), (3, 5), (4, 5)]
 bfs(n, edges)   # 1 2 4 3 5
